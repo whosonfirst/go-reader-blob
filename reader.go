@@ -14,12 +14,7 @@ func init() {
 	ctx := context.Background()
 
 	for _, scheme := range blob.DefaultURLMux().BucketSchemes() {
-
-		err := wof_reader.RegisterReader(ctx, scheme, NewBlobReader)
-
-		if err != nil {
-			panic(err)
-		}
+		wof_reader.MustRegisterReader(ctx, scheme, NewBlobReader)
 	}
 }
 
